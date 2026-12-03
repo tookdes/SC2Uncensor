@@ -16,7 +16,7 @@
 
 ## 环境要求
 
-- Windows 10 2004（内部版本 19041）及以上 或 Windows 11（依赖 `Windows.Media.Ocr`，需安装**简体中文 OCR 语言包**）
+- 编译目标下限为 Windows 10 内部版本 19041；建议使用 [受 .NET 10 支持的 Windows 版本](https://github.com/dotnet/core/blob/main/release-notes/10.0/supported-os.md)（依赖 `Windows.Media.Ocr`，需安装**简体中文 OCR 语言包**）
 - .NET 10 桌面运行时（GitHub Releases 的 win-x64 自包含 ZIP 已内置运行时，解压后直接运行 `SC2Uncensor.exe`）
 - 若游戏以管理员身份运行，本工具也需要管理员权限
 
