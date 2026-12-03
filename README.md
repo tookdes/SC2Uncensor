@@ -1,6 +1,6 @@
 # SC2Uncensor (.NET)
 
-星际争霸2 国服反和谐工具 —— **C# / .NET 8 实现**。
+星际争霸2 国服反和谐工具 —— **C# / .NET 10 实现**。
 
 原版是 Python 写的（作者：水本）。本仓库是基于它重写的 C# 版本：沿用原有的机制与 `offsets.dat` 数据格式，代码按职责重新分层。当前仓库只保留这一套实现。
 
@@ -16,8 +16,8 @@
 
 ## 环境要求
 
-- Windows 10 1809+ 或 Windows 11（依赖 `Windows.Media.Ocr`，需安装**简体中文 OCR 语言包**）
-- .NET 8 桌面运行时（或自行以 self-contained 方式发布）
+- Windows 10 2004（内部版本 19041）及以上 或 Windows 11（依赖 `Windows.Media.Ocr`，需安装**简体中文 OCR 语言包**）
+- .NET 10 桌面运行时（GitHub Releases 的 win-x64 自包含 ZIP 已内置运行时，解压后直接运行 `SC2Uncensor.exe`）
 - 若游戏以管理员身份运行，本工具也需要管理员权限
 
 ## 构建
@@ -32,12 +32,12 @@ dotnet test  -c Release
 产物：
 
 ```
-src\SC2Uncensor.App\bin\Release\net8.0-windows10.0.19041.0\SC2Uncensor.exe
+src\SC2Uncensor.App\bin\Release\net10.0-windows10.0.19041.0\SC2Uncensor.exe
 ```
 
 本机（`E:\Proj` 环境约定）使用：
 
-- SDK：`E:\SDK\dotnet-8`
+- SDK：`E:\SDK\dotnet-10`
 - NuGet 包目录：`E:\Cache\nuget`（`nuget.config` 已固定）
 
 ## 快捷键
@@ -63,7 +63,7 @@ nuget.config                   NuGet 包目录固定到 E:\Cache\nuget
 data/
   offsets.dat                  各版本内存偏移（键 = exe 内嵌完整四段版本号）
   config.json                  运行配置
-src/SC2Uncensor.Core/          核心库（net8.0-windows10.0.19041.0）
+src/SC2Uncensor.Core/          核心库（net10.0-windows10.0.19041.0）
   Memory/                      ProcessMemory / OffsetTable / ExeVersion
   Capture/                     ScreenCapture（BitBlt + PrintWindow，蓝框聚类）
   Ocr/                         WinOcrEngine（进程内直调 Windows.Media.Ocr）
