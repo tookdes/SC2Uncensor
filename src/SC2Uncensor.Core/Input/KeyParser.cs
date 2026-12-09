@@ -13,11 +13,12 @@ public static class KeyParser
         ["UP"] = 0x26, ["DOWN"] = 0x28, ["LEFT"] = 0x25, ["RIGHT"] = 0x27,
     };
 
-    public static (uint Mods, uint Vk)? Parse(string spec)
+    public static (uint Mods, uint Vk)? Parse(string? spec)
     {
+        if (string.IsNullOrWhiteSpace(spec)) return null;
         uint mods = 0;
         uint? vk = null;
-        foreach (var raw in spec.Split('+', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        foreach (var raw in spec.Split('+', StringSplitOptions.TrimEntries))
         {
             var p = raw;
             if (p.Equals("Ctrl", StringComparison.OrdinalIgnoreCase) || p.Equals("Control", StringComparison.OrdinalIgnoreCase))
@@ -28,10 +29,12 @@ public static class KeyParser
                 mods |= Native.ModShift;
             else if (p.Equals("Win", StringComparison.OrdinalIgnoreCase) || p.Equals("Windows", StringComparison.OrdinalIgnoreCase))
                 mods |= Native.ModWin;
-            else if (Vk.TryGetValue(p, out var mapped))
+            else if (vk is null && Vk.TryGetValue(p, out var mapped))
                 vk = mapped;
-            else if (p.Length == 1 && char.IsLetterOrDigit(p[0]))
+            else if (vk is null && p.Length == 1 && char.IsAsciiLetterOrDigit(p[0]))
                 vk = char.ToUpperInvariant(p[0]);
+            else
+                return null;
         }
         return vk is null ? null : (mods | Native.ModNorepeat, vk.Value);
     }

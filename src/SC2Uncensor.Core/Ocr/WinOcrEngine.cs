@@ -19,7 +19,7 @@ public sealed class WinOcrEngine : IDisposable
     public IReadOnlyList<OcrLine> Recognize(CapturedImage image, int originX = 0, int originY = 0, int scale = 1)
     {
         var rgba = image.ToRgba();
-        var bitmap = SoftwareBitmap.CreateCopyFromBuffer(
+        using var bitmap = SoftwareBitmap.CreateCopyFromBuffer(
             rgba.AsBuffer(),
             BitmapPixelFormat.Rgba8,
             image.Width,

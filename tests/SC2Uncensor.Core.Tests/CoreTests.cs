@@ -37,6 +37,15 @@ public class OffsetTableTests
 
 public class KeyParserTests
 {
+    [Theory]
+    [InlineData("Crtl+F8")]
+    [InlineData("Ctrl+A+B")]
+    [InlineData("Ctrl++F8")]
+    [InlineData("Ctrl+字")]
+    [InlineData(null)]
+    public void Invalid_combos_do_not_register_an_unintended_global_key(string? spec)
+        => Assert.Null(KeyParser.Parse(spec));
+
     [Fact]
     public void Parses_combos()
     {

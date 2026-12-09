@@ -60,12 +60,11 @@ public sealed class HotkeyLoop : IDisposable
 
     private void RegisterAll()
     {
-        _reg.Clear();
-        _byId.Clear();
-        var id = 1;
-        foreach (var name in Names)
+        for (int i = 0; i < Names.Length; i++)
         {
-            if (!_othersEnabled && name != "master") { id++; continue; }
+            int id = i + 1;
+            string name = Names[i];
+            if (_byId.ContainsKey(id)) continue; // the master remains registered on resume
             if (!_cfg.Hotkeys.TryGetValue(name, out var spec)) continue;
             var parsed = KeyParser.Parse(spec);
             if (parsed is null) continue;
@@ -88,7 +87,6 @@ public sealed class HotkeyLoop : IDisposable
                 else
                     Log.Write($"[hotkey] failed {name}={spec}");
             }
-            id++;
         }
         Log.Write("hotkeys: " + string.Join(", ", _reg.Select(r => $"{r.Key}={r.Name}")));
     }
@@ -131,7 +129,7 @@ public sealed class HotkeyLoop : IDisposable
             _byId.Remove(k);
         if (_othersEnabled) RegisterAll();
         Log.Write(_othersEnabled ? "[master] other hotkeys on" : "[master] other hotkeys off");
-        UncensorService.Beep(true, _othersEnabled ? "on" : "off");
+        _svc.Beep(_othersEnabled ? "on" : "off");
         return OpResult.Ok;
     }
 

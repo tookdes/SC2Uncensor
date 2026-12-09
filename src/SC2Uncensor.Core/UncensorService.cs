@@ -55,7 +55,7 @@ public sealed class UncensorService : IDisposable
         if (!EnsureMem()) return Fail($"[uncensor] {NoGameMessage()}");
         if (!_mem!.ApplyRecipe()) return Fail("[uncensor] memory write failed");
         Log.Write("[uncensor] memory done. Toggle Reduce Violence once in Options > Graphics.");
-        Beep(true, "open");
+        Beep("open");
         return OpResult.Ok;
     }
 
@@ -84,7 +84,7 @@ public sealed class UncensorService : IDisposable
         if (!_nav.ClickCheckbox(_mem, xy)) return Fail("[auto] second click missed");
         DialogNavigator.CloseDialogAndMenu();
         Log.Write("[auto] done");
-        Beep(true, "open");
+        Beep("open");
         return OpResult.Ok;
     }
 
@@ -113,7 +113,7 @@ public sealed class UncensorService : IDisposable
         Thread.Sleep(150);
         GameWindow.SendEsc();
         var st = _mem.ReadState();
-        Beep(true, st.Store == 0 ? "open" : "close");
+        Beep(st.Store == 0 ? "open" : "close");
         Log.Write($"[toggle] store={st.Store}");
         return OpResult.Ok;
     }
@@ -123,7 +123,7 @@ public sealed class UncensorService : IDisposable
         if (!EnsureMem()) return Fail($"[restore] {NoGameMessage()}");
         if (!_mem!.RestoreRecipe()) return Fail("[restore] memory restore failed");
         Log.Write("[restore] memory restored. Click Reduce Violence once in Options > Graphics.");
-        Beep(true, "close");
+        Beep("close");
         return OpResult.Ok;
     }
 
@@ -146,7 +146,7 @@ public sealed class UncensorService : IDisposable
         Thread.Sleep(150);
         GameWindow.SendEsc();
         Log.Write("[restore-auto] done");
-        Beep(true, "close");
+        Beep("close");
         return OpResult.Ok;
     }
 
@@ -180,22 +180,23 @@ public sealed class UncensorService : IDisposable
         return TryAttach();
     }
 
-    private static OpResult Fail(string msg)
+    private OpResult Fail(string msg)
     {
         Log.Write("[error] " + msg);
-        Beep(false, "fail");
+        Beep("fail");
         return OpResult.Fail;
     }
 
-    private static OpResult Skip(string msg)
+    private OpResult Skip(string msg)
     {
         Log.Write("[skip] " + msg);
-        Beep(true, "skip");
+        Beep("skip");
         return OpResult.Skipped;
     }
 
-    public static void Beep(bool ok, string kind)
+    internal void Beep(string kind)
     {
+        if (!Config.Beep) return;
         try
         {
             switch (kind)
@@ -209,7 +210,6 @@ public sealed class UncensorService : IDisposable
             }
         }
         catch { /* no console beep device */ }
-        _ = ok;
     }
 
     public static bool TakeSingleInstance()

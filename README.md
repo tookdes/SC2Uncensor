@@ -52,7 +52,7 @@ src\SC2Uncensor.App\bin\Release\net10.0-windows10.0.19041.0\SC2Uncensor.exe
 | `Ctrl+Alt+3` | 关闭反和谐（内存恢复，再手动点一次选项） |
 | `Ctrl+Alt+4` | 关闭反和谐（内存恢复 + 自动操作） |
 
-键位可在 `data/config.json` 的 `hotkeys` 段修改（重启工具生效）；被占用的键会自动退到 `Ctrl+Alt+原键`。检测到在对局内时会跳过自动点击，不干扰对局。
+运行时配置在程序同目录的 `config.json`（源码模板为 `data/config.json`）。`beep: false` 可静音；`log: false` 禁用磁盘日志，不清空旧日志，窗口仍可查看消息。键位可在配置的 `hotkeys` 段修改（重启工具生效）；被占用的键会自动退到 `Ctrl+Alt+原键`。检测到在对局内时会跳过自动点击，不干扰对局。
 
 ## 项目结构
 

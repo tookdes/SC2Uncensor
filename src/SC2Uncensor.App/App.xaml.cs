@@ -16,9 +16,10 @@ public partial class App : Application
             Shutdown(2);
             return;
         }
-        Log.Open(AppPaths.LogFile);
+        var config = AppConfig.Load();
+        if (config.Log) Log.Open(AppPaths.LogFile);
         Log.Banner($"SC2 Uncensor {UncensorService.Version}");
-        var svc = new UncensorService();
+        var svc = new UncensorService(config);
         svc.TryAttach();
         var loop = new HotkeyLoop(svc.Config, svc);
         loop.Start();
